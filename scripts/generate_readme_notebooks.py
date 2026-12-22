@@ -13,7 +13,6 @@ README = ROOT / "README.md"
 START = "<!-- NOTEBOOKS:START -->"
 END = "<!-- NOTEBOOKS:END -->"
 
-SAGEMAKER_BADGE = "https://studiolab.sagemaker.aws/studiolab.svg"
 KAGGLE_BADGE = "https://kaggle.com/static/images/open-in-kaggle.svg"
 COLAB_BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
 
@@ -98,14 +97,13 @@ def badge_link(alt: str, badge_url: str, target_url: str) -> str:
 
 
 def render_table(files: list[Path], repo: str) -> str:
-    header = "|No|Title|Open in SageMaker|Open in Kaggle|Open in Colab|"
-    sep = "|---|---|---|---|---|"
+    header = "|No|Title|Open in Kaggle|Open in Colab|"
+    sep = "|---|---|---|---|"
     rows: list[str] = [header, sep]
     for idx, rel in enumerate(sorted(files, key=lambda p: p.as_posix()), start=1):
         rel_posix = rel.as_posix()
         encoded_path = quote(rel_posix, safe="/")
         github_blob = f"https://github.com/{repo}/blob/main/{encoded_path}"
-        sagemaker_url = f"https://studiolab.sagemaker.aws/import/github/{repo}/blob/main/{encoded_path}"
         kaggle_url = f"https://kaggle.com/kernels/welcome?src={github_blob}"
         colab_url = f"https://colab.research.google.com/github/{repo}/blob/main/{encoded_path}"
 
@@ -116,7 +114,6 @@ def render_table(files: list[Path], repo: str) -> str:
                 "",
                 str(idx),
                 title_link,
-                badge_link("Open in SageMaker", SAGEMAKER_BADGE, sagemaker_url),
                 badge_link("Kaggle", KAGGLE_BADGE, kaggle_url),
                 badge_link("Colab", COLAB_BADGE, colab_url),
                 "",
@@ -160,7 +157,11 @@ def render_section(paths: list[Path], repo: str) -> str:
         lines.extend(render_tree({"__files__": root_files}, ("root",), 3, repo))
 
     for top in sorted(k for k in tree.keys() if k != "__files__"):
-        lines.extend(render_tree(tree[top], (top,), 3, repo))
+        body = render_tree(tree[top], (top,), 3, repo)[2:]
+        count = sum(1 for p in paths if p.relative_to(ROOT).parts[0] == top)
+        noun = "notebook" if count == 1 else "notebooks"
+        summary = f"<summary><b>{display_heading((top,))}</b> · {count} {noun}</summary>"
+        lines.extend(["<details>", summary, "", *body, "</details>", ""])
 
     return "\n".join(lines).rstrip()
 
