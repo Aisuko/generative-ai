@@ -17,13 +17,20 @@ KAGGLE_BADGE = "https://kaggle.com/static/images/open-in-kaggle.svg"
 COLAB_BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
 
 DISPLAY_NAMES: dict[tuple[str, ...], str] = {
-    ("causality",): "Causality",
+    ("agents",): "Agents",
+    ("classic-ml",): "Classic machine learning",
     ("diffusion",): "Diffusion",
-    ("implementation",): "Paper implementation",
-    ("pytorch",): "Introduce to PyTorch",
-    ("pytorch", "audio_classification"): "Audio classification with PyTorch",
-    ("pytorch", "computer_vision"): "Computer vision with PyTorch",
-    ("pytorch", "natural_language_processing"): "Natural language processing with PyTorch",
+    ("embeddings-and-retrieval",): "Embeddings and retrieval",
+    ("fine-tuning",): "Fine-tuning",
+    ("fine-tuning", "llm"): "LLM fine-tuning",
+    ("fine-tuning", "lora-and-peft"): "LoRA and PEFT",
+    ("inference",): "LLM inference",
+    ("nlp",): "Natural language processing",
+    ("nlp", "pytorch-text"): "Text with PyTorch",
+    ("pytorch",): "PyTorch",
+    ("rag",): "Retrieval-augmented generation",
+    ("time-series", "clinical-mimic"): "Clinical time series (MIMIC)",
+    ("transformers-from-scratch",): "Transformers from scratch",
 }
 
 
